@@ -1,6 +1,7 @@
 {
   "scripts": {
     "deploy": "cd dd-plugin-http-api ; sls deploy",
+    "remove": "cd dd-plugin-http-api ; sls remove",
     "info": "cd dd-plugin-http-api ; sls info",
     "print": "cd dd-plugin-http-api ; sls print",
     "get-url": "(cd dd-plugin-http-api ; sls info) | yq -r .endpoint | sed -e 's/GET - //'",

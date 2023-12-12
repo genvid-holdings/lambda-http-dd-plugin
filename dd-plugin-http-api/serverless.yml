@@ -1,0 +1,35 @@
+service: dd-plugin-http-api
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  environment:
+    DD_ENABLED: ${env:DD_ENABLED, "false"}
+    DD_TRACE_SAMPLE_RATE: ${env:DD_TRACE_SAMPLE_RATE, 0.0}
+
+functions:
+  api:
+    handler: index.handler
+    events:
+      - httpApi:
+          path: /time
+          method: get
+
+plugins:
+  - serverless-plugin-datadog
+
+custom:
+  datadog:
+    # Figure out how to set variables, e.g.
+    addLayers: ${strToBool(${env:DD_ENABLED, "false"})}
+    addExtension: ${strToBool(${env:DD_ENABLED, "false"})}
+    enabled: ${strToBool(${env:DD_ENABLED, "false"})}
+    site: datadoghq.com
+    version: v1.0.0
+    captureLambdaPayload: true
+    enableDDTracing: true
+    enableSourceCodeIntegration: true
+    subscribeToApuGatewayLogs: true
+    subscribeToAccessLogs: true
+    subscribeToExecutionLogs: true

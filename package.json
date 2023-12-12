@@ -1,0 +1,14 @@
+{
+  "scripts": {
+    "deploy": "cd dd-plugin-http-api ; sls deploy",
+    "info": "cd dd-plugin-http-api ; sls info",
+    "print": "cd dd-plugin-http-api ; sls print",
+    "get-url": "(cd dd-plugin-http-api ; sls info) | yq -r .endpoint | sed -e 's/GET - //'",
+    "loadtest": "(cd dd-plugin-http-api ; sls info) | yq -r .endpoint | sed -e 's/GET - //' | xargs loadtest"
+  },
+  "devDependencies": {
+    "loadtest": "^8.0.6",
+    "serverless": "^3.38.0",
+    "serverless-plugin-datadog": "^5.54.0"
+  }
+}
